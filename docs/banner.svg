@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Kökler Emlak">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134e4a"/><stop offset=".6" stop-color="#0f766e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<rect width="1200" height="320" rx="28" fill="url(#g)"/>
+<g opacity=".14" stroke="#fff" stroke-width="3" fill="none"><path d="M700 320V190l90-60 90 60v130M880 320V150l110-70 150 80v160"/></g>
+<rect x="70" y="86" width="84" height="84" rx="24" fill="#fff" fill-opacity=".18"/>
+<path d="M92 140l20-16 20 16v22H92z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<text x="176" y="140" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" fill="#fff">Kökler Emlak</text>
+<text x="72" y="218" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" fill="#fff" fill-opacity=".92">Modern, çok sayfalı React emlak web sitesi</text>
+<text x="72" y="262" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" fill="#fff" fill-opacity=".75">Konut · Arsa · İşyeri · Danışman, kullanıcı ve admin panelleri</text>
+</svg>

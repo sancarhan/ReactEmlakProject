@@ -22,7 +22,7 @@
   <img src="docs/preview.svg" alt="Kökler Emlak arayüz önizlemesi" width="100%">
 </p>
 
-
+> Gerçek ekran görüntülerini `docs/screenshots/` klasörüne ekleyip bu bölümü güncelleyebilirsiniz.
 
 ## ✨ Özellikler
 
@@ -78,7 +78,7 @@ flowchart LR
 
 ### Demo hesaplar
 
-Şifre hepsi için `1234`.
+Şifre hepsi için `Demo1234!` (arka yüzde `python manage.py seed` ile oluşturulur).
 
 | Rol | E-posta |
 |---|---|
@@ -91,11 +91,27 @@ flowchart LR
 ```bash
 git clone https://github.com/sancarhan/kokler-emlak.git
 cd kokler-emlak
+```
+
+**1) Arka yüz** (ilk terminal):
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed
+python manage.py runserver
+```
+
+**2) Ön yüz** (ikinci terminal, proje kök dizininde):
+
+```bash
 npm install
 npm run dev
 ```
 
-Tarayıcıda <http://localhost:5173> adresini açın.
+Tarayıcıda <http://localhost:5173> adresini açın. Vite, `/api` isteklerini otomatik olarak `localhost:8000` adresindeki Django sunucusuna yönlendirir. Arka yüzü farklı bir adreste çalıştırıyorsanız `VITE_API_URL` değişkenini ayarlayın (bkz. `.env.example`).
 
 Üretim derlemesi için:
 
@@ -111,27 +127,37 @@ kokler-emlak/
 ├── docs/
 │   ├── banner.svg
 │   └── preview.svg
+├── backend/           # Django REST Framework API (accounts, listings, inquiries)
 ├── src/
-│   ├── App.jsx        # Sayfalar, bileşenler ve sahte API katmanı
+│   ├── App.jsx        # Sayfalar ve bileşenler
+│   ├── api.js         # API istemcisi (JWT, otomatik yenileme)
 │   ├── main.jsx       # Giriş noktası
 │   └── index.css      # Tema değişkenleri ve stiller
+├── docker-compose.yml # PostgreSQL + API
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
+## 🧩 Arka yüz
+
+`backend/` klasöründe JWT girişi, rol tabanlı yetkilendirme ve PostgreSQL destekli Django REST API bulunur. Kurulum ve uç noktalar için [backend/README.md](backend/README.md) dosyasına bakın.
+
+```bash
+docker compose up --build
+```
+
 ## 🧩 Mimari
 
-Veriler şimdilik tarayıcıda (`localStorage`) tutulur. `App.jsx` içindeki sahte API fonksiyonları (`login`, `register`, `addL`, `delL`, `addInq`, `setRole`) gerçek bir arka yüze kolayca bağlanabilecek şekilde ayrılmıştır.
+Ön yüz, `src/api.js` üzerinden Django REST API ile konuşur. JWT access/refresh token'ları `localStorage`'da saklanır ve access token'ın süresi dolduğunda otomatik yenilenir. Yetki kontrolleri sunucuda yapılır; ön yüzdeki rol kontrolleri yalnızca arayüzü yönlendirir.
 
 ```mermaid
 flowchart LR
-  UI[React arayüzü] -->|şimdi| LS[(localStorage)]
-  UI -.->|hedef: fetch /api| API[Django REST API]
+  UI[React arayüzü] -->|fetch /api + JWT| API[Django REST API]
   API --> DB[(PostgreSQL)]
 ```
 
-> ⚠️ Şifreler demo amacıyla düz metin saklanır. Gerçek projede mutlaka sunucu tarafında hashlenmeli ve JWT gibi güvenli bir oturum yöntemi kullanılmalıdır.
+> ⚠️ JWT token'ları `localStorage`'da tutulur; XSS risklerine karşı dikkatli olun. Daha sıkı güvenlik için üretimde httpOnly çerez tabanlı oturum tercih edilebilir.
 
 ## 🛣️ Yol Haritası
 
@@ -140,8 +166,9 @@ flowchart LR
 - [x] Kredi hesaplayıcı ve favoriler
 - [x] Açık / koyu tema
 - [ ] React Router ile temiz adresler (`/ilanlar/satilik`)
-- [ ] Django REST Framework arka yüzü (JWT, rol bazlı yetki)
-- [ ] PostgreSQL veritabanı
+- [x] Django REST Framework arka yüzü (JWT, rol bazlı yetki) → [`backend/`](backend/README.md)
+- [x] PostgreSQL desteği (Docker Compose ile)
+- [x] Ön yüzü Django API'ye bağlama (JWT, otomatik token yenileme)
 - [ ] İlan görseli yükleme
 - [ ] Harita entegrasyonu
 - [ ] Sayfalama ve gelişmiş filtreler

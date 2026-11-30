@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Arayüz önizlemesi">
+<rect width="1200" height="720" rx="20" fill="#f4f7f6"/>
+<rect width="1200" height="64" rx="20" fill="#fff"/><rect y="40" width="1200" height="24" fill="#fff"/><line x1="0" y1="64" x2="1200" y2="64" stroke="#dfe8e6"/>
+<rect x="40" y="16" width="32" height="32" rx="10" fill="#0f766e"/><text x="84" y="39" font-size="20" font-weight="800" fill="#10242b" font-family="Arial,sans-serif">Kökler Emlak</text>
+<g font-size="14" font-weight="600" fill="#10242b" font-family="Arial,sans-serif"><text x="330" y="38">Ana Sayfa</text><text x="420" y="38">İlanlar ▾</text><text x="500" y="38">Danışmanlarımız</text><text x="640" y="38">Hakkımızda</text><text x="730" y="38">Blog</text><text x="780" y="38">İletişim</text></g>
+<rect x="1000" y="16" width="86" height="32" rx="9" fill="none" stroke="#dfe8e6"/><text x="1016" y="37" font-size="13" font-weight="600" fill="#10242b" font-family="Arial,sans-serif">Giriş Yap</text>
+<rect x="1096" y="16" width="70" height="32" rx="9" fill="#0f766e"/><text x="1108" y="37" font-size="13" font-weight="600" fill="#fff" font-family="Arial,sans-serif">Kayıt Ol</text>
+<circle cx="1100" cy="120" r="170" fill="#f59e0b" fill-opacity=".16"/><circle cx="60" cy="90" r="170" fill="#0f766e" fill-opacity=".14"/>
+<text x="60" y="160" font-size="52" font-weight="800" fill="#10242b" font-family="Arial,sans-serif">Hayalinizdeki mülkü <tspan fill="#0f766e">kolayca</tspan></text>
+<text x="60" y="222" font-size="52" font-weight="800" fill="#10242b" font-family="Arial,sans-serif">bulun.</text>
+<text x="60" y="272" font-size="18" fill="#5b6f76" font-family="Arial,sans-serif">Konut, arsa ve işyeri ilanları; uzman danışmanlar, kredi hesaplama ve bilgi talebi.</text>
+<g transform="translate(60,338)"><rect width="202" height="62" rx="16" fill="#fff" stroke="#dfe8e6"/><text x="18" y="38" font-size="18" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Satılık</text></g>
+<g transform="translate(282,338)"><rect width="202" height="62" rx="16" fill="#fff" stroke="#dfe8e6"/><text x="18" y="38" font-size="18" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Kiralık</text></g>
+<g transform="translate(504,338)"><rect width="202" height="62" rx="16" fill="#fff" stroke="#dfe8e6"/><text x="18" y="38" font-size="18" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Konut</text></g>
+<g transform="translate(726,338)"><rect width="202" height="62" rx="16" fill="#fff" stroke="#dfe8e6"/><text x="18" y="38" font-size="18" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Arsa</text></g>
+<g transform="translate(948,338)"><rect width="202" height="62" rx="16" fill="#fff" stroke="#dfe8e6"/><text x="18" y="38" font-size="18" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">İşyeri</text></g>
+
+<text x="60" y="425" font-size="0"> </text>
+<g transform="translate(60,430)"><rect width="340" height="230" rx="18" fill="#fff" stroke="#dfe8e6"/>
+<rect width="340" height="110" rx="18" fill="hsl(178 55% 36%)"/><rect y="90" width="340" height="20" fill="hsl(178 55% 36%)"/>
+<path d="M60 110V70l40-24 40 24v40M140 110V58l45-26 60 32v46" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>
+<rect x="14" y="14" width="74" height="24" rx="12" fill="#fff"/><text x="26" y="31" font-size="13" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Satılık</text>
+<text x="18" y="150" font-size="22" font-weight="800" fill="#0f766e" font-family="Arial,sans-serif">6.850.000 ₺</text>
+<text x="18" y="178" font-size="16" font-weight="600" fill="#10242b" font-family="Arial,sans-serif">Deniz Manzaralı Daire</text>
+<text x="18" y="204" font-size="13" fill="#5b6f76" font-family="Arial,sans-serif">145 m²  ·  3 yatak  ·  Konut</text></g>
+<g transform="translate(430,430)"><rect width="340" height="230" rx="18" fill="#fff" stroke="#dfe8e6"/>
+<rect width="340" height="110" rx="18" fill="hsl(150 55% 36%)"/><rect y="90" width="340" height="20" fill="hsl(150 55% 36%)"/>
+<path d="M60 110V70l40-24 40 24v40M140 110V58l45-26 60 32v46" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>
+<rect x="14" y="14" width="74" height="24" rx="12" fill="#fff"/><text x="26" y="31" font-size="13" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Satılık</text>
+<text x="18" y="150" font-size="22" font-weight="800" fill="#0f766e" font-family="Arial,sans-serif">4.200.000 ₺</text>
+<text x="18" y="178" font-size="16" font-weight="600" fill="#10242b" font-family="Arial,sans-serif">Bahçeli Müstakil Ev</text>
+<text x="18" y="204" font-size="13" fill="#5b6f76" font-family="Arial,sans-serif">145 m²  ·  3 yatak  ·  Konut</text></g>
+<g transform="translate(800,430)"><rect width="340" height="230" rx="18" fill="#fff" stroke="#dfe8e6"/>
+<rect width="340" height="110" rx="18" fill="hsl(35 55% 36%)"/><rect y="90" width="340" height="20" fill="hsl(35 55% 36%)"/>
+<path d="M60 110V70l40-24 40 24v40M140 110V58l45-26 60 32v46" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>
+<rect x="14" y="14" width="74" height="24" rx="12" fill="#fff"/><text x="26" y="31" font-size="13" font-weight="700" fill="#10242b" font-family="Arial,sans-serif">Satılık</text>
+<text x="18" y="150" font-size="22" font-weight="800" fill="#0f766e" font-family="Arial,sans-serif">14.900.000 ₺</text>
+<text x="18" y="178" font-size="16" font-weight="600" fill="#10242b" font-family="Arial,sans-serif">Havuzlu Modern Villa</text>
+<text x="18" y="204" font-size="13" fill="#5b6f76" font-family="Arial,sans-serif">145 m²  ·  3 yatak  ·  Konut</text></g>
+
+</svg>

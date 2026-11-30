@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: kokler_emlak
+      POSTGRES_USER: kokler
+      POSTGRES_PASSWORD: kokler_sifre
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kokler -d kokler_emlak"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DJANGO_DEBUG: "1"
+      POSTGRES_DB: kokler_emlak
+      POSTGRES_USER: kokler
+      POSTGRES_PASSWORD: kokler_sifre
+      POSTGRES_HOST: db
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
