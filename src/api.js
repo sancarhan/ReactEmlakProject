@@ -44,11 +44,12 @@ function refresh() {
 async function request(path, { method = 'GET', body, auth = true, retry = true } = {}) {
   const t = tokens.get();
   const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
   if (auth && t && t.access) headers.Authorization = 'Bearer ' + t.access;
   let r;
   try {
-    r = await fetch(BASE + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+    r = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : isForm ? body : JSON.stringify(body) });
   } catch (e) { throw new ApiError(0, null); }
   if (r.status === 401 && auth && retry && t) {
     // access token süresi dolmuş olabilir: yenile, olmazsa anonim dene
@@ -64,7 +65,7 @@ const list = async path => {
   const d = await request(path + (path.includes('?') ? '&' : '?') + 'page_size=100');
   return d.results || d;
 };
-const normL = l => ({ ...l, feat: l.features || [], agentInfo: l.agent, agent: l.agent ? l.agent.id : null });
+const normL = l => ({ ...l, feat: l.features || [], images: l.images || [], agentInfo: l.agent, agent: l.agent ? l.agent.id : null });
 const normI = i => ({ ...i, msg: i.message, at: i.created_at });
 const saveTokens = d => tokens.set({ access: d.access, refresh: d.refresh });
 
@@ -82,6 +83,10 @@ export const api = {
   me: () => request('/auth/me/'),
   agents: () => request('/agents/', { auth: false }),
   async listings() { return (await list('/listings/')).map(normL); },
+  async listing(id) { return normL(await request(`/listings/${id}/`)); },
+  async patchListing(id, patch) { return normL(await request(`/listings/${id}/`, { method: 'PATCH', body: patch })); },
+  uploadImage(id, file) { const fd = new FormData(); fd.append('image', file); return request(`/listings/${id}/images/`, { method: 'POST', body: fd }); },
+  deleteImage: (id, imageId) => request(`/listings/${id}/images/${imageId}/`, { method: 'DELETE' }),
   addListing(l) { const { feat, ...rest } = l; return request('/listings/', { method: 'POST', body: { ...rest, features: feat || [] } }); },
   deleteListing: id => request(`/listings/${id}/`, { method: 'DELETE' }),
   async favorites() { return (await request('/favorites/')).map(l => l.id); },

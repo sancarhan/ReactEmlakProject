@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, viewsets
 from rest_framework.decorators import action
@@ -10,7 +12,7 @@ from accounts.permissions import IsAgentOrAdmin, IsOwnerOrAdmin
 
 from .filters import ListingFilter
 from .models import Favorite, Listing
-from .serializers import ListingSerializer
+from .serializers import ListingImageSerializer, ListingSerializer
 
 
 def favorite_ids(request):
@@ -29,7 +31,7 @@ class ListingViewSet(viewsets.ModelViewSet):
     ordering = ["-created_at"]
 
     def get_queryset(self):
-        qs = Listing.objects.select_related("agent")
+        qs = Listing.objects.select_related("agent").prefetch_related("images")
         u = self.request.user
         if not (u.is_authenticated and u.role == "admin"):
             cond = Q(is_active=True)
@@ -62,6 +64,23 @@ class ListingViewSet(viewsets.ModelViewSet):
             fav.delete()
         return Response({"is_favorite": created})
 
+    @action(detail=True, methods=["post"], url_path="images")
+    def upload_image(self, request, pk=None):
+        listing = self.get_object()
+        count = listing.images.count()
+        if count >= settings.MAX_IMAGES_PER_LISTING:
+            return Response({"image": [f"Bir ilana en fazla {settings.MAX_IMAGES_PER_LISTING} görsel eklenebilir."]}, status=400)
+        ser = ListingImageSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        img = ser.save(listing=listing, position=count)
+        return Response(ListingImageSerializer(img).data, status=201)
+
+    @action(detail=True, methods=["delete"], url_path=r"images/(?P<image_id>[0-9]+)")
+    def delete_image(self, request, pk=None, image_id=None):
+        listing = self.get_object()
+        get_object_or_404(listing.images, pk=image_id).delete()
+        return Response(status=204)
+
 
 class FavoriteListView(generics.ListAPIView):
     serializer_class = ListingSerializer
@@ -69,7 +88,7 @@ class FavoriteListView(generics.ListAPIView):
     pagination_class = None
 
     def get_queryset(self):
-        return (Listing.objects.select_related("agent")
+        return (Listing.objects.select_related("agent").prefetch_related("images")
                 .filter(favorites__user=self.request.user, is_active=True).order_by("-favorites__created_at"))
 
     def get_serializer_context(self):

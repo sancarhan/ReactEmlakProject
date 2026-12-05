@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Favorite, Listing
+from .models import Favorite, Listing, ListingImage
 
 
 @admin.register(Listing)
@@ -11,3 +11,4 @@ class ListingAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Favorite)
+admin.site.register(ListingImage)

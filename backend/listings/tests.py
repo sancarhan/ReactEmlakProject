@@ -90,3 +90,77 @@ class ListingTests(APITestCase):
         self.assertEqual(len(self.client.get("/api/favorites/").data), 1)
         self.assertFalse(self.client.post(f"/api/listings/{l.id}/favorite/").data["is_favorite"])
         self.assertEqual(len(self.client.get("/api/favorites/").data), 0)
+
+
+import os
+import tempfile
+from io import BytesIO
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
+from PIL import Image
+
+
+def png(name="a.png"):
+    buf = BytesIO()
+    Image.new("RGB", (12, 12), (200, 60, 60)).save(buf, "PNG")
+    return SimpleUploadedFile(name, buf.getvalue(), content_type="image/png")
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class ImageTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.agent = make_user("ag@t.com", "agent")
+        self.other = make_user("ag2@t.com", "agent")
+        self.admin = make_user("admin@t.com", "admin")
+        self.listing = make_listing(self.agent)
+        self.url = f"/api/listings/{self.listing.id}/images/"
+
+    def test_owner_uploads_and_listing_shows_image(self):
+        self.client.force_authenticate(self.agent)
+        r = self.client.post(self.url, {"image": png()}, format="multipart")
+        self.assertEqual(r.status_code, 201)
+        self.assertTrue(r.data["url"].startswith("/media/listings/"))
+        imgs = self.client.get(f"/api/listings/{self.listing.id}/").data["images"]
+        self.assertEqual(len(imgs), 1)
+        self.assertTrue(os.path.exists(self.listing.images.get().image.path))
+
+    def test_permissions(self):
+        self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 401)
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 403)
+        self.client.force_authenticate(self.admin)
+        self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 201)
+
+    def test_rejects_non_image_and_oversize(self):
+        self.client.force_authenticate(self.agent)
+        fake = SimpleUploadedFile("x.png", b"bu bir gorsel degil", content_type="image/png")
+        self.assertEqual(self.client.post(self.url, {"image": fake}, format="multipart").status_code, 400)
+        with override_settings(MAX_IMAGE_BYTES=50):
+            self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 400)
+
+    def test_image_limit(self):
+        self.client.force_authenticate(self.agent)
+        with override_settings(MAX_IMAGES_PER_LISTING=2):
+            for _ in range(2):
+                self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 201)
+            self.assertEqual(self.client.post(self.url, {"image": png()}, format="multipart").status_code, 400)
+
+    def test_delete_image_and_file_cleanup(self):
+        self.client.force_authenticate(self.agent)
+        img_id = self.client.post(self.url, {"image": png()}, format="multipart").data["id"]
+        path = self.listing.images.get().image.path
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.client.delete(f"{self.url}{img_id}/").status_code, 403)
+        self.client.force_authenticate(self.agent)
+        self.assertEqual(self.client.delete(f"{self.url}999999/").status_code, 404)
+        self.assertEqual(self.client.delete(f"{self.url}{img_id}/").status_code, 204)
+        self.assertFalse(os.path.exists(path))
+
+    def test_deleting_listing_removes_files(self):
+        self.client.force_authenticate(self.agent)
+        self.client.post(self.url, {"image": png()}, format="multipart")
+        path = self.listing.images.get().image.path
+        self.assertEqual(self.client.delete(f"/api/listings/{self.listing.id}/").status_code, 204)
+        self.assertFalse(os.path.exists(path))

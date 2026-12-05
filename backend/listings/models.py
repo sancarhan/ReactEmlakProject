@@ -1,8 +1,12 @@
+import os
 import random
+import uuid
 
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
 TYPES_BY_CAT = {"Konut": {"Daire", "Villa", "Müstakil"}, "Arsa": {"Arsa"}, "İşyeri": {"Dükkan", "Ofis"}}
 
@@ -53,3 +57,24 @@ class Favorite(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "listing"], name="unique_favorite")]
+
+
+def listing_image_path(instance, filename):
+    ext = os.path.splitext(filename)[1].lower() or ".jpg"
+    return f"listings/{instance.listing_id}/{uuid.uuid4().hex}{ext}"
+
+
+class ListingImage(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(upload_to=listing_image_path)
+    position = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+
+@receiver(post_delete, sender=ListingImage)
+def delete_image_file(sender, instance, **kwargs):
+    if instance.image:
+        instance.image.delete(save=False)
