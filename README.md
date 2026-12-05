@@ -23,7 +23,7 @@
   <img src="docs/preview.svg" alt="Kökler Emlak arayüz önizlemesi" width="100%">
 </p>
 
-> Gerçek ekran görüntülerini `docs/screenshots/` klasörüne ekleyip bu bölümü güncelleyebilirsiniz.
+
 
 ## ✨ Özellikler
 
